@@ -50,3 +50,8 @@ npm run lint
 ## Content availability and recovery
 
 Builds now require a reachable, populated database to avoid releasing an empty portfolio. See [portfolio improvements](docs/portfolio-improvements.md) for the content check, schema/index setup, admin Trash/history, backup limits, and browser tests.
+
+## Vercel projects
+
+- `bikram-cyber.vercel.app` builds the Next.js app from the repository root. Configure the database and scheduled jobs in this project.
+- `bikram-nine.vercel.app` uses `deploy/legacy-redirect` as its Vercel Root Directory with the **Other** framework preset. It permanently redirects each path to the main portfolio. It needs no environment variables, database or scheduled jobs.
