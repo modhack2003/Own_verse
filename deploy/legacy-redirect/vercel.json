@@ -5,6 +5,16 @@
   "buildCommand": "",
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://bikram-cyber.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "https://bikram-cyber.vercel.app/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "destination": "https://bikram-cyber.vercel.app/:path*",
       "permanent": true
