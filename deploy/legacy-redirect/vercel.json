@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://bikram-cyber.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "https://bikram-cyber.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://bikram-cyber.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
+}
