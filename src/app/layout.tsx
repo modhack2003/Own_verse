@@ -1,4 +1,4 @@
-import { publicMetadata, SITE_URL } from '@/lib/seo';
+import { publicMetadata, SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from '@/lib/seo';
 import { Toaster } from "@/components/ui/toaster";
 import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
@@ -8,18 +8,12 @@ import { SiteAudio } from '@/components/cyber/site-audio';
 import { MUSIC_TRACK } from '@/lib/site-audio-library';
 import { CyberCursor } from "@/components/cyber/cyber-cursor";
 
-const SITE_TITLE = 'Bikram Dey | Hack. Secure. Defend.';
-const SITE_DESCRIPTION =
-  'Cybersecurity analyst & penetration tester. VAPT services, bug bounty hall of fame, projects, CTF operations and write-ups.';
-
 export const metadata = {
   ...publicMetadata(SITE_TITLE, SITE_DESCRIPTION, '/'),
   metadataBase: new URL(SITE_URL),
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  keywords: ['cybersecurity', 'penetration testing', 'VAPT', 'bug bounty', 'CTF', 'red team', 'portfolio', 'Bikram Dey'],
-  authors: [{ name: 'Bikram Dey' }],
-  creator: 'Bikram Dey',
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined },
   robots: {
     index: true,
     follow: true,

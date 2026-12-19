@@ -1,10 +1,10 @@
 <div align="center">
 
-<a href="https://bikram-eight.vercel.app"><img src=".github/assets/banner.svg" width="100%" alt="BIKRAM DEY — Cybersec. Pentest. Defend. A cyberpunk hero with an animated Sharingan eye."></a>
+<a href="https://bikram-cyber.vercel.app"><img src=".github/assets/banner.svg" width="100%" alt="BIKRAM DEY — Cybersec. Pentest. Defend. A cyberpunk hero with an animated Sharingan eye."></a>
 
 <br>
 
-<a href="https://bikram-eight.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/%E2%96%B6%20LIVE-bikram--eight.vercel.app-1FD6C6?style=for-the-badge&labelColor=12141C"></a>
+<a href="https://bikram-cyber.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/%E2%96%B6%20LIVE-bikram--cyber.vercel.app-1FD6C6?style=for-the-badge&labelColor=12141C"></a>
 <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-FF1F1F?style=for-the-badge&logo=nextdotjs&logoColor=E9E2D0&labelColor=12141C">
 <img alt="React 18" src="https://img.shields.io/badge/React-18-FF1F1F?style=for-the-badge&logo=react&logoColor=E9E2D0&labelColor=12141C">
 <img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-FF1F1F?style=for-the-badge&logo=typescript&logoColor=E9E2D0&labelColor=12141C">
@@ -18,7 +18,7 @@
 A cyberpunk, Tokyo‑flavoured portfolio with a WebGL Sharingan, a VAPT request desk,<br>
 a bug bounty Hall of Fame and a hardened, puzzle‑gated admin console. Every word on it lives in MongoDB.
 
-**[▶ Open the live site](https://bikram-eight.vercel.app)** &nbsp;·&nbsp;
+**[▶ Open the live site](https://bikram-cyber.vercel.app)** &nbsp;·&nbsp;
 [Features](#features) &nbsp;·&nbsp;
 [Tour](#tour) &nbsp;·&nbsp;
 [Architecture](#architecture) &nbsp;·&nbsp;
@@ -28,7 +28,7 @@ a bug bounty Hall of Fame and a hardened, puzzle‑gated admin console. Every wo
 
 <br>
 
-<a href="https://bikram-eight.vercel.app"><img src=".github/assets/showcase.webp" width="100%" alt="The live site on desktop (red hero with the Sharingan) and on a phone (VAPT services)"></a>
+<a href="https://bikram-cyber.vercel.app"><img src=".github/assets/showcase.webp" width="100%" alt="The live site on desktop (red hero with the Sharingan) and on a phone (VAPT services)"></a>
 
 <br><br>
 
@@ -105,7 +105,7 @@ Pages are pre‑rendered and served from the edge. They re‑render at most once
 </tr>
 </table>
 
-On a first visit an **experience gate** asks for *Safe mode* or *Glitch mode*, like the photosensitivity warnings in games. Safe mode, and `prefers-reduced-motion`, calm the 3D scene and switch off flicker.
+The portfolio opens in **Safe mode**. The **Effects** button opens a photosensitivity warning and lets visitors opt into Glitch mode. Safe mode, and `prefers-reduced-motion`, calm the 3D scene and switch off flicker.
 
 <img src=".github/assets/divider.svg" width="100%" alt="">
 
@@ -204,7 +204,7 @@ sequenceDiagram
 | **Headers** | HSTS (2 years, preload), `X-Frame-Options: DENY`, `nosniff`, strict `Referrer-Policy`, a `Permissions-Policy` that turns off camera, mic and geolocation, and no `X-Powered-By`. |
 | **Obscurity** | `/admin` is a decoy and the real console sits behind a puzzle. That's for fun only; none of the controls above depend on it. |
 
-Found something? Please report it privately through the [contact form](https://bikram-eight.vercel.app/#contact) instead of opening a public issue.
+Found something? Please report it privately through the [contact form](https://bikram-cyber.vercel.app/#contact) instead of opening a public issue.
 
 <img src=".github/assets/divider.svg" width="100%" alt="">
 
@@ -371,8 +371,8 @@ See [availability, admin recovery and browser tests](docs/portfolio-improvements
 
 <div align="center">
 
-<a href="https://bikram-eight.vercel.app"><img src=".github/assets/footer.svg" width="100%" alt="BIKRAM DEY — end of transmission"></a>
+<a href="https://bikram-cyber.vercel.app"><img src=".github/assets/footer.svg" width="100%" alt="BIKRAM DEY — end of transmission"></a>
 
-**[Live site](https://bikram-eight.vercel.app)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/bikram-dey-700452997020031312/)** &nbsp;·&nbsp; **[GitHub](https://github.com/modhack2003)** &nbsp;·&nbsp; **[Hire me for VAPT](https://bikram-eight.vercel.app/#vapt)**
+**[Live site](https://bikram-cyber.vercel.app)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/bikram-dey-700452997020031312/)** &nbsp;·&nbsp; **[GitHub](https://github.com/modhack2003)** &nbsp;·&nbsp; **[Hire me for VAPT](https://bikram-cyber.vercel.app/#vapt)**
 
 </div>

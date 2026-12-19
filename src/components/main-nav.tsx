@@ -75,7 +75,7 @@ export function MainNav({
           className="group relative flex items-center bg-ink pl-4 pr-10 font-display text-lg font-bold uppercase tracking-tight sm:text-xl"
           style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%)' }}
         >
-          <span className="text-signal">{first}</span>
+          <span className="text-signal">{first}</span>{last && ' '}
           {last && <span className="text-outline-red ml-1 transition-colors group-hover:text-signal">{last}</span>}
         </Link>
 

@@ -11,7 +11,7 @@ Implements issue #20 items 1, 2, 4–10. The Naruto/cyber design remains. Authen
 
 ## Accessibility and mobile projects
 
-The entrance dialog is static and defaults to safe mode before paint. It has no loading delay or flicker. Keyboard focus starts on Safe Mode, remains in the dialog, and moves to the page's main content on dismissal. Escape selects safe mode. Reduced-motion preferences override a stored glitch choice and update when the OS setting changes. Storage-denied browsing still works.
+The homepage defaults to safe mode before paint. Visitors can open **Effects** for the photosensitivity warning and motion preferences. Keyboard focus starts on Safe Mode, stays in the dialog and returns to Effects on dismissal. Escape leaves the setting unchanged. Reduced-motion preferences override a stored glitch choice and update when the OS setting changes.
 
 Shared reveals, text decoding, parallax and tilt honor the same mode; existing WebGL viewport pausing and reduced-motion fallbacks remain. Mobile grid and list cards expose Source/Visit, Demo (when present), and Details links as siblings of selection buttons, without nesting interactive elements. Keyboard selection updates the preview too.
 

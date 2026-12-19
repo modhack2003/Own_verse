@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import { jsonLd, publicMetadata, SITE_URL } from '@/lib/seo';
+import { jsonLd, PERSON_ID, publicMetadata, SITE_NAME, SITE_URL } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
@@ -40,7 +40,7 @@ export default async function BlogPostPage({ params }: Props) {
     <div className="flex min-h-screen flex-col">
       <HeaderNav personalData={personal} hidden={hidden} solid />
       <main id="main-content" tabIndex={-1} className="relative flex-1">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.excerpt, datePublished: post.publishedAt?.toISOString(), dateModified: post.updatedAt.toISOString(), author: { '@type': 'Person', name: 'Bikram Dey', url: SITE_URL }, mainEntityOfPage: `${SITE_URL}/blog/${encodeURIComponent(post.slug)}`, image: `${SITE_URL}/social-preview.jpg` }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.excerpt, datePublished: post.publishedAt?.toISOString(), dateModified: post.updatedAt.toISOString(), author: { '@type': 'Person', '@id': PERSON_ID, name: SITE_NAME, url: `${SITE_URL}/` }, mainEntityOfPage: `${SITE_URL}/blog/${encodeURIComponent(post.slug)}`, image: `${SITE_URL}/social-preview.jpg` }) }} />
         <div aria-hidden className="grid-cross pointer-events-none absolute inset-0 opacity-40" />
         <article className="relative mx-auto max-w-3xl px-6 pb-28 pt-36 sm:px-10">
           <Link href="/blog" className="inline-flex items-center gap-2 monofont text-[11px] uppercase tracking-[0.25em] text-signal hover:text-bone">

@@ -53,12 +53,8 @@ export function Reveal({
 export function GlitchText({ text, className }: { text: string; className?: string }) {
   return (
     <span className={cn('relative inline-block', className)}>
-      <span aria-hidden className="glitch-layer absolute inset-0">
-        {text}
-      </span>
-      <span aria-hidden className="glitch-layer glitch-layer-2 absolute inset-0">
-        {text}
-      </span>
+      <span aria-hidden data-text={text} className="glitch-layer absolute inset-0" />
+      <span aria-hidden data-text={text} className="glitch-layer glitch-layer-2 absolute inset-0" />
       {text}
     </span>
   );
