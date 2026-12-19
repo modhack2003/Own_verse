@@ -22,10 +22,36 @@ async function section(page: Page, name: string, id: string) {
   else await page.getByRole('navigation', { name: 'Admin sections' }).getByRole('button', { name: new RegExp(`^${name}(?: \\d+)?$`) }).click();
 }
 
+test('homepage identifies the author and is readable without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  const response = await page.goto('/');
+  expect(response?.status()).toBe(200);
+  expect(response?.headers()['x-robots-tag']).toBeUndefined();
+  await expect(page.locator('h1')).toHaveText('Bikram Dey');
+  await expect(page.locator('h1')).toBeVisible();
+  await expect(page).toHaveTitle(/^Bikram Dey .*Cybersecurity/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Bikram Dey/);
+  await expect(page.locator('meta[name="googlebot"]')).toHaveAttribute('content', /^index, follow/);
+  const base = 'https://bikram-cyber.vercel.app';
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^https:\/\/bikram-cyber\.vercel\.app\/?$/);
+  const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText())['@graph'];
+  expect(graph).toContainEqual(expect.objectContaining({
+    '@type': 'ProfilePage', url: base + '/',
+    mainEntity: expect.objectContaining({
+      '@type': 'Person', name: 'Bikram Dey', '@id': base + '/#person', sameAs: ['https://github.com/modhack2003'],
+    }),
+  }));
+  await page.close();
+});
+
 test('calm entrance, focus trap, Escape and preference persistence', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   const dialog = page.getByRole('dialog', { name: 'Choose your experience' });
+  await expect(dialog).not.toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bikram Dey');
+  const effects = page.getByRole('button', { name: 'Effects', exact: true });
+  await effects.click();
   await expect(dialog).toBeVisible();
   await expect(page.locator('html')).toHaveClass(/safe-mode/);
   await expect(page.getByRole('button', { name: 'Use safe mode', exact: true })).toBeFocused();
@@ -35,9 +61,13 @@ test('calm entrance, focus trap, Escape and preference persistence', async ({ pa
   await expect(page.getByRole('button', { name: 'Use safe mode', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
-  await expect(page.locator('main')).toBeFocused();
+  await expect(effects).toBeFocused();
+  await effects.click();
+  await page.getByRole('button', { name: 'Enable glitch effect' }).click();
+  await expect(page.locator('html')).not.toHaveClass(/safe-mode/);
   await page.reload();
   await expect(dialog).not.toBeVisible();
+  await expect(page.locator('html')).not.toHaveClass(/safe-mode/);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('html')).toHaveClass(/safe-mode/);
 });

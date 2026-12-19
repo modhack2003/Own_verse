@@ -34,7 +34,7 @@ function applyMode(mode: ExperienceMode) {
   window.dispatchEvent(new CustomEvent(EXPERIENCE_EVENT, { detail: effective }));
 }
 
-/** Static before consent; Radix traps focus, hides background content and restores focus. */
+/** Start in safe mode. Only cover the portfolio when a visitor opens the effects settings. */
 export function ExperienceGate() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -47,7 +47,7 @@ export function ExperienceGate() {
     };
     sync();
     media.addEventListener('change', sync);
-    setOpen(pathname === '/' && !getExperienceMode());
+    setOpen(false);
     return () => media.removeEventListener('change', sync);
   }, [pathname]);
 
@@ -55,20 +55,18 @@ export function ExperienceGate() {
     try { window.localStorage.setItem(STORAGE_KEY, mode); } catch { /* Private browsing still works. */ }
     applyMode(mode);
     setOpen(false);
-    // There is no trigger button: move focus to the document's main content.
-    requestAnimationFrame(() => {
-      const main = document.querySelector('main');
-      main?.setAttribute('tabindex', '-1');
-      main?.focus({ preventScroll: true });
-    });
   };
 
-  return <Dialog.Root open={open} onOpenChange={value => { if (!value) choose('safe'); }}>
+  if (pathname !== '/') return null;
+
+  return <Dialog.Root open={open} onOpenChange={setOpen}>
+    <Dialog.Trigger className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[4.25rem] z-[80] h-11 border border-signal/50 bg-ink/95 px-3 monofont text-xs uppercase tracking-widest text-bone hover:bg-signal hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal">
+      Effects
+    </Dialog.Trigger>
     <Dialog.Portal>
       <Dialog.Overlay className="fixed inset-0 z-[200] bg-ink" />
       <Dialog.Content
         className="fixed left-1/2 top-1/2 z-[201] max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto border border-signal bg-ink px-6 py-10 text-center text-bone sm:px-12"
-        onCloseAutoFocus={event => event.preventDefault()}
         onPointerDownOutside={event => event.preventDefault()}
         onInteractOutside={event => event.preventDefault()}
         aria-describedby="experience-description"
@@ -82,7 +80,7 @@ export function ExperienceGate() {
           <button type="button" onClick={() => choose('safe')} className="bracket bg-signal px-5 py-3 monofont text-xs uppercase tracking-widest text-ink">Use safe mode</button>
           <button type="button" disabled={reduced} onClick={() => choose('glitch')} className="bracket border border-signal px-5 py-3 monofont text-xs uppercase tracking-widest text-signal disabled:opacity-40">Enable glitch effect</button>
         </div>
-        <p className="mt-5 text-xs text-muted-foreground">Escape selects safe mode.</p>
+        <p className="mt-5 text-xs text-muted-foreground">Escape closes without changing your settings.</p>
       </Dialog.Content>
     </Dialog.Portal>
   </Dialog.Root>;

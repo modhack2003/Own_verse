@@ -60,7 +60,7 @@ export function HeroSection({ personalData }: { personalData: PersonalData | nul
   const title = personalData?.title || 'Cybersecurity Analyst & Penetration Tester';
   const bio = personalData?.bio;
   const location = personalData?.location?.trim();
-  const [first, last] = splitName(name.toUpperCase());
+  const [first, last] = splitName(name);
   const letters = (first + last).length || 1;
   // fit the name to the viewport width regardless of its length
   const fontSize = `min(${(152 / letters).toFixed(2)}vw, 15rem)`;
@@ -96,7 +96,7 @@ export function HeroSection({ personalData }: { personalData: PersonalData | nul
         {/* giant name */}
         <motion.h1
           style={{ y: nameY, skewY: nameSkew, fontSize }}
-          className="relative select-none whitespace-nowrap py-2 font-display font-bold uppercase leading-[0.85] tracking-[-0.02em]"
+          className="relative flex select-none whitespace-nowrap py-2 font-display font-bold uppercase leading-[0.85] tracking-[-0.02em]"
           aria-label={name}
         >
           <motion.span
@@ -108,6 +108,7 @@ export function HeroSection({ personalData }: { personalData: PersonalData | nul
           >
             <GlitchText text={first} />
           </motion.span>
+          {last && ' '}
           {last && (
             <motion.span
               initial={reduce ? false : { opacity: 0, y: 60, rotateX: -60 }}
